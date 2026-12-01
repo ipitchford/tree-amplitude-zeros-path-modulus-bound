@@ -1,0 +1,78 @@
+{
+ "title": "Zeros of tree amplitudes and a modulus bound for paths",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Take n distinct points in space and, from each point, record the directions towards all the others. Around 2001 Atiyah turned these directions into n polynomials and conjectured that they are never linearly dependent; the conjecture was proved for small n, stayed open for decades, and in October 2026 Eickhoff found configurations where it fails. Malkoun generalised the construction from all pairs of points to the edges of an arbitrary graph: each edge direction becomes a spinor, the spinors are combined at every vertex and paired along every edge, and the result is one complex number, the amplitude (for the complete graph it is Atiyah's determinant again). He conjectured that the amplitude is never zero, that its modulus is at least one and, for trees, that its real part is at least one, and proved the tree version for stars and for paths on up to five vertices.</p><p><strong>Results.</strong> (1) Trees can have amplitude exactly zero: a planar ten-vertex tree with three branches of two leaves each cancels exactly, the calculation reducing to a 3&times;3 table whose two surviving products are 27 and &minus;27. An eleven-vertex variant has no crossing or overlapping edges, and zeros exist for every maximum degree from three upwards. (2) Every path, of any length and in any position, has amplitude of modulus at least one, with equality only for a straight path; so among trees, nonvanishing for every placement holds exactly when the maximum degree is at most two. (3) Modulus and argument separate: planar paths have real amplitude at least one, but a thirteen-vertex path has real part about 0.973 and a fourteen-vertex helix has negative real part, while the modulus stays at least one. (4) Malkoun's matrix inequality fails for a rank-two integer matrix built from a tree.</p><p><strong>Limits.</strong> The zeros concern Malkoun's generalisation on trees and say nothing new about Atiyah's complete-graph problem, which Eickhoff settled. The first refutation of Malkoun's unrestricted Conjectures A and B is Eickhoff's; Conjecture D was first refuted by the trureturing project; Malkoun's question about the real part on connected graphs already had a negative answer from Eickhoff's complete-graph zeros, and the point here is that it fails even on paths. Open: the smallest tree with a zero, which trees always have modulus at least one (paths and stars do; caterpillars are open), and the smallest path with real part below one (between six and thirteen vertices).</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF) with two figures; three standard-library Python programs that check the finite claims in exact arithmetic (over the integers, the rationals, Z[&radic;3], Gaussian rationals and an algebraic embedding certificate) and one optional figure script; their outputs; the bibliography; a machine-readable index; a prior-art note; a research-gate record; a review summary; a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with exact computational checks. Internal AI-assisted review only: a combined Claude review panel in five roles, an independent reimplementation from the source definition, one revision round, a re-review and a proof audit of new proofs; clean replays with negative controls. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "Atiyah configuration problem",
+  "Malkoun conjectures",
+  "spinors",
+  "trees",
+  "paths",
+  "permanent inequalities",
+  "tensor contraction",
+  "exact computation"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, figures, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/tree-amplitude-zeros-path-modulus-bound/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/tree-amplitude-zeros-path-modulus-bound/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://mathoverflow.net/questions/480580/",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://the-omega-institute.github.io/trureturing-mdbook/Problems/malkoun-2025-young-subgroup-conjecture-d.html",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/Matrix/MalkounYoungSubgroupConjectureRefutation.html",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1098/rspa.2001.0913",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.geomphys.2026.105993",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2508.13472",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2610.33090",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:hep-th/0105179",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

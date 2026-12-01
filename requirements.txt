@@ -1,0 +1,5 @@
+# Python 3.12.14; graph verification uses only the standard library.
+sympy==1.14.0
+# Optional: figure generation only.
+numpy==2.3.5
+matplotlib==3.10.8

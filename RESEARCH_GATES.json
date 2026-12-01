@@ -1,0 +1,243 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (25 November 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1 and 8). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "A planar placement of distinct points of a ten-vertex tree of maximum degree three has amplitude exactly zero (3x3 permanent 27 - 27); an eleven-vertex zero has no crossing or overlapping edges; zeros exist for every maximum degree >= 3",
+   "unit": "statement",
+   "paperLocation": "Theorems 3.1, 3.8; Proposition 3.4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv (Malkoun 2508.13472 and its versions; Atiyah configuration and Atiyah-Sutcliffe conjecture papers, incl. Eickhoff 2610.33090 v1/v2 and Liu 2608.16693); Crossref; MathOverflow; the trureturing dossier; the Evidence Press corpus",
+     "query": "Malkoun amplitude; \"Atiyah configuration\" OR \"Atiyah-Sutcliffe\" conjecture; spinor tree contraction amplitude zero; Malkoun conjecture C trees paths; Young-subgroup cross-sum inequality; works citing arXiv 2508.13472"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Malkoun (arXiv v3, Sections 2-6), Atiyah-Sutcliffe (arXiv), Eickhoff (v2), MathOverflow 480580, trureturing dossier and blueprint",
+     "query": "definition of the G-amplitude and its normalisation; Conjectures A-D; proofs for stars and short paths; Section 6 connected-graph question; complete-graph zeros; the order-45 Conjecture D witness"
+    }
+   ],
+   "closestPriorWork": "Eickhoff (zeros for complete graphs); Malkoun (C proved for stars and paths <= 5 vertices)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "first zeros on trees within the searches; complete-graph zeros are Eickhoff's"
+  },
+  {
+   "claim": "Every path in every admissible placement has |A| >= prod_k (r_k + sqrt(1 - r_k + r_k^2)) >= 1, with equality only for straight paths; among trees, universal nonvanishing holds iff maximum degree <= 2",
+   "unit": "statement",
+   "paperLocation": "Theorem 5.2; Corollary 5.4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv (Malkoun 2508.13472 and its versions; Atiyah configuration and Atiyah-Sutcliffe conjecture papers, incl. Eickhoff 2610.33090 v1/v2 and Liu 2608.16693); Crossref; MathOverflow; the trureturing dossier; the Evidence Press corpus",
+     "query": "Malkoun amplitude; \"Atiyah configuration\" OR \"Atiyah-Sutcliffe\" conjecture; spinor tree contraction amplitude zero; Malkoun conjecture C trees paths; Young-subgroup cross-sum inequality; works citing arXiv 2508.13472"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Malkoun (arXiv v3, Sections 2-6), Atiyah-Sutcliffe (arXiv), Eickhoff (v2), MathOverflow 480580, trureturing dossier and blueprint",
+     "query": "definition of the G-amplitude and its normalisation; Conjectures A-D; proofs for stars and short paths; Section 6 connected-graph question; complete-graph zeros; the order-45 Conjecture D witness"
+    }
+   ],
+   "closestPriorWork": "Malkoun (C for paths with at most five vertices)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "extends Malkoun's short-path results to all paths for the modulus"
+  },
+  {
+   "claim": "The real-part bound fails on paths: thirteen-vertex path with Re A about 0.973, fourteen-vertex helix with Re A < 0; planar paths satisfy A >= 1",
+   "unit": "statement",
+   "paperLocation": "Propositions 6.1, 6.2; Corollary 5.3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv (Malkoun 2508.13472 and its versions; Atiyah configuration and Atiyah-Sutcliffe conjecture papers, incl. Eickhoff 2610.33090 v1/v2 and Liu 2608.16693); Crossref; MathOverflow; the trureturing dossier; the Evidence Press corpus",
+     "query": "Malkoun amplitude; \"Atiyah configuration\" OR \"Atiyah-Sutcliffe\" conjecture; spinor tree contraction amplitude zero; Malkoun conjecture C trees paths; Young-subgroup cross-sum inequality; works citing arXiv 2508.13472"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Malkoun (arXiv v3, Sections 2-6), Atiyah-Sutcliffe (arXiv), Eickhoff (v2), MathOverflow 480580, trureturing dossier and blueprint",
+     "query": "definition of the G-amplitude and its normalisation; Conjectures A-D; proofs for stars and short paths; Section 6 connected-graph question; complete-graph zeros; the order-45 Conjecture D witness"
+    }
+   ],
+   "closestPriorWork": "Malkoun Section 6 (failure on disconnected graphs; connected question); Eickhoff (already answers the connected question on complete graphs)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "no priority claimed for the connected-graph question; failure on paths is new within the searches"
+  },
+  {
+   "claim": "Conjecture D fails for a real integer positive semidefinite rank-two matrix from a connected tree",
+   "unit": "statement",
+   "paperLocation": "Corollary 4.1, (4.4)",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv (Malkoun 2508.13472 and its versions; Atiyah configuration and Atiyah-Sutcliffe conjecture papers, incl. Eickhoff 2610.33090 v1/v2 and Liu 2608.16693); Crossref; MathOverflow; the trureturing dossier; the Evidence Press corpus",
+     "query": "Malkoun amplitude; \"Atiyah configuration\" OR \"Atiyah-Sutcliffe\" conjecture; spinor tree contraction amplitude zero; Malkoun conjecture C trees paths; Young-subgroup cross-sum inequality; works citing arXiv 2508.13472"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Malkoun (arXiv v3, Sections 2-6), Atiyah-Sutcliffe (arXiv), Eickhoff (v2), MathOverflow 480580, trureturing dossier and blueprint",
+     "query": "definition of the G-amplitude and its normalisation; Conjectures A-D; proofs for stars and short paths; Section 6 connected-graph question; complete-graph zeros; the order-45 Conjecture D witness"
+    }
+   ],
+   "closestPriorWork": "trureturing (first refutation, complex matrix of order 45 and rank 30; real and rank-two cases left open)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "refutation credited to trureturing; the real rank-two tree case is new within the searches"
+  },
+  {
+   "claim": "Leaf elimination by two-component messages and a monotone indefinite form |A|^2 - |B|^2 along paths (transfer-matrix argument)",
+   "unit": "method",
+   "paperLocation": "Lemma 2.1, Lemma 5.1, Section 5",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv (Malkoun 2508.13472 and its versions; Atiyah configuration and Atiyah-Sutcliffe conjecture papers, incl. Eickhoff 2610.33090 v1/v2 and Liu 2608.16693); Crossref; MathOverflow; the trureturing dossier; the Evidence Press corpus",
+     "query": "Malkoun amplitude; \"Atiyah configuration\" OR \"Atiyah-Sutcliffe\" conjecture; spinor tree contraction amplitude zero; Malkoun conjecture C trees paths; Young-subgroup cross-sum inequality; works citing arXiv 2508.13472"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Malkoun (arXiv v3, Sections 2-6), Atiyah-Sutcliffe (arXiv), Eickhoff (v2), MathOverflow 480580, trureturing dossier and blueprint",
+     "query": "definition of the G-amplitude and its normalisation; Conjectures A-D; proofs for stars and short paths; Section 6 connected-graph question; complete-graph zeros; the order-45 Conjecture D witness"
+    }
+   ],
+   "closestPriorWork": "transfer-matrix methods are standard; Malkoun evaluates short paths directly",
+   "verdict": "partially-known-cited",
+   "verdictNote": "standard technique; its use for these amplitudes was not found in the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Malkoun, J., Finite graphs and configurations of points, J. Geom. Phys. 231 (2027) 105993; arXiv:2508.13472v3",
+   "usedFor": "definition, normalisation, Conjectures A-D, proofs for stars and short paths, Section 6 question",
+   "readWhat": "arXiv v3, Sections 2-6, eqs. (5), (8), (13)",
+   "evidenceLocator": "https://doi.org/10.1016/j.geomphys.2026.105993",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Atiyah, M. and Sutcliffe, P., The geometry of point particles, Proc. R. Soc. Lond. A 458 (2002) 1089-1115",
+   "usedFor": "original construction and determinant conjectures",
+   "readWhat": "arXiv version hep-th/0105179",
+   "evidenceLocator": "https://doi.org/10.1098/rspa.2001.0913",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Eickhoff, J., Singular Atiyah configurations, arXiv:2610.33090v2 (20 November 2026)",
+   "usedFor": "first refutation of A and B for complete graphs; planar singular configurations",
+   "readWhat": "version 2 (abstract and main theorem), checked against version 1",
+   "evidenceLocator": "https://arxiv.org/abs/2610.33090",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Malkoun, J., A conjectured generalization of Marcus's inequality, MathOverflow 480580 (2024)",
+   "usedFor": "first statement of Conjecture D",
+   "readWhat": "question page",
+   "evidenceLocator": "https://mathoverflow.net/questions/480580/",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "trureturing, Malkoun's Conjecture D fails for Young subgroups (dossier) and A counterexample to the Young-subgroup cross-sum inequality (blueprint)",
+   "usedFor": "first refutation of Conjecture D; perturbation device",
+   "readWhat": "both pages in full",
+   "evidenceLocator": "https://the-omega-institute.github.io/trureturing-mdbook/Problems/malkoun-2025-young-subgroup-conjecture-d.html",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Smallest tree with a zero unknown (ten vertices here)",
+   "closingQuestion": "What is the smallest tree admitting a placement with A = 0?",
+   "triedOrSearched": "reviewers probed small trees; random sampling can miss double-root zeros",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 1 in Section 8",
+   "whyNotClosedNow": "Open problem 1 in Section 8"
+  },
+  {
+   "limitation": "Which trees always have |A| >= 1 (caterpillars)",
+   "closingQuestion": "Does the path invariant extend to caterpillars of maximum degree three?",
+   "triedOrSearched": "attempted in the revision round: the message can leave the cone |B| <= |A|, so the invariant does not extend",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 2 in Section 8",
+   "whyNotClosedNow": "Open problem 2 in Section 8"
+  },
+  {
+   "limitation": "Smallest path with Re A < 1 between six and thirteen vertices",
+   "closingQuestion": "Is there a path with at most twelve vertices and Re A < 1?",
+   "triedOrSearched": "numerical search (400 restarts per size, 1500 at 11 and 12) found none; an exact proof is lacking",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 3 in Section 8",
+   "whyNotClosedNow": "Open problem 3 in Section 8"
+  },
+  {
+   "limitation": "Conjecture D for rank one or path partitions",
+   "closingQuestion": "Does D hold for rank one or for real matrices from paths?",
+   "triedOrSearched": "not attempted beyond the rank-two tree counterexample",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 4 in Section 8",
+   "whyNotClosedNow": "Open problem 4 in Section 8"
+  },
+  {
+   "limitation": "Embedded zeros for every degree once relied on a continuity argument",
+   "closingQuestion": "Can the embedded zero be made exact?",
+   "triedOrSearched": "closed by Lemma 3.6 (symmetric star gives a real factor >= 13/16 k!), exact checks k = 2..6",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit checks with nonzero exit; negative controls under -O print FAIL and exit 1",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Programs check finite instances only",
+   "closingQuestion": "Do the programs prove the universal statements?",
+   "triedOrSearched": "no: Theorem 5.2 and its corollaries, and the continuity steps, rest on the written proofs; the paper says so in Section 8",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "arXiv, Crossref, MathOverflow, trureturing and the Evidence Press corpus searched; all cited works read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "zeros for every maximum degree",
+   "a smaller path violating the real-part bound",
+   "the modulus bound for caterpillars",
+   "the smallest tree with a zero",
+   "Conjecture D in rank one"
+  ],
+  "actions": [
+   "done: Theorem 3.8 with Lemmas 3.5 and 3.6",
+   "partly: thirteen-vertex path (Proposition 6.2); smaller sizes searched numerically only",
+   "attempted, not landed: Open problem 2",
+   "not attempted: Open problem 1",
+   "not attempted: Open problem 4"
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  exact:
+    name: Manifest; exact checks under python -O; output comparison; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Run in a fresh copy and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys; print(sys.version)'
+          G="$GITHUB_WORKSPACE/results"
+          # verify.py imports its sibling module, so it runs with -E -s rather than -I.
+          python3 -E -s -B -O code/verify.py > out/verification.json
+          python3 -I -B -O code/check_extensions.py --output out/extensions.json > /dev/null
+          python3 -I -B -O code/verify_nonoverlap.py > out/nonoverlap.json
+          grep -q '"status": "PASS"' out/nonoverlap.json
+          # Exact comparison; interpreter/environment and timing fields excluded (none are printed today).
+          python3 -I -B -O tools/compare_outputs.py "$G/verification.json" out/verification.json
+          python3 -I -B -O tools/compare_outputs.py "$G/extensions.json" out/extensions.json
+          echo "all exact outputs match"
+      - name: Negative controls (exact perturbations; no tolerance exists to absorb them)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D"; cp code/verify.py code/verify_nonoverlap.py code/check_extensions.py tools/compare_outputs.py results/extensions.json "$D/"; cd "$D"
+          # one leaf spinor of the ten-vertex tree replaced in the full original-definition sum
+          sed -i '176s/u\[j\], u\[j\]\]/u[j], u[(j+1)%3]]/' verify.py
+          # the leaves appended for maximum degree Delta use a different spinor
+          sed -i 's/        spin.append(u\[0\])/        spin.append(u[1])/' check_extensions.py
+          ! cmp -s verify.py "$GITHUB_WORKSPACE/code/verify.py"
+          ! cmp -s check_extensions.py "$GITHUB_WORKSPACE/code/check_extensions.py"
+          if python3 -E -s -B -O verify.py > v.out 2>&1; then echo "verify.py accepted a corrupted tree"; exit 1; fi
+          grep -q "numerator is not zero" v.out; echo "verify.py: corrupted tree rejected"
+          if python3 -I -B -O check_extensions.py > x.out 2>&1; then echo "check_extensions.py accepted a corrupted tree"; exit 1; fi
+          grep -q "amplitude numerator not zero" x.out; echo "check_extensions.py: corrupted tree rejected"
+          python3 -I - <<'PY'
+          import json
+          d = json.load(open('extensions.json')); d['thirteen_vertex_path']['amplitude_real'] += '1'
+          json.dump(d, open('extensions_bad.json', 'w'))
+          PY
+          if python3 -I -B -O compare_outputs.py extensions.json extensions_bad.json; then echo "comparator accepted a changed value"; exit 1; fi
+          echo "negative controls fired"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

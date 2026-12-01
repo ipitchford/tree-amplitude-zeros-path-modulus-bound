@@ -1,0 +1,23 @@
+Release replay environment (1 December 2026, macOS arm64 host)
+Interpreters (printed inside the run, not assumed): /opt/homebrew/bin/python3.12 = CPython 3.12.11 for the release
+replay and negative controls; the two output-producing programs were also rerun with CPython 3.14.7
+(/opt/homebrew/bin/python3.14) and gave byte-identical outputs.
+Packages: none for the checks (Python standard library only). requirements.txt pins NumPy 2.3.5 and Matplotlib 3.10.8
+for the optional figure script code/make_figures.py; SymPy 1.14.0 is also listed but no shipped program imports it. No compiler. No random numbers except the fixed seed 20261125 of the
+planar-path sample in check_extensions.py.
+Working directory: the package root. Flags: python3 -E -s -B -O code/verify.py (it imports its sibling module
+verify_nonoverlap.py, so it cannot run under -I); python3 -I -B -O for check_extensions.py and verify_nonoverlap.py.
+Run times: a few seconds each on one CPU.
+GitHub CI: ubuntu-latest, actions/setup-python 3.12, no packages. Job "exact" (every push): manifest; the three programs
+under -O in a fresh copy; exact comparison with results/; negative controls.
+Comparison policy (CI, README, this file and REPLAY_RECEIPT.md): verification.json and extensions.json are compared
+by tools/compare_outputs.py as parsed JSON with exact equality after removing, at every level, interpreter/environment
+fields (python, python_version, platform, version, executable, environment) and timing fields (seconds, time, elapsed,
+runtime). The programs print none of these, so the comparison is in effect byte-for-byte; the exclusion keeps the
+policy explicit across the local Python 3.12.11 / 3.14.7 runs and the Linux CI Python 3.12 run. There is no numerical
+tolerance: every certified value is an exact integer, rational or algebraic number, and the *_float fields are
+conversions of exact rationals that Linux and macOS print identically.
+Negative controls are exact perturbations (one leaf spinor of the ten-vertex tree replaced by another unit spinor in the
+full original-definition sum; the leaves appended for maximum degree Delta given a different spinor; one digit appended
+to an exact rational in extensions.json). With exact arithmetic and zero tolerance, each change is larger than any
+tolerance in use, so none could be absorbed.

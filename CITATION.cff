@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Zeros of tree amplitudes and a modulus bound for paths"
+abstract: "Unrefereed research candidate. Malkoun's amplitude, a generalisation of the Atiyah-Sutcliffe determinant from complete graphs to any graph, can vanish on trees: a planar ten-vertex tree of maximum degree three has amplitude exactly zero (a 3x3 permanent equal to 27 - 27), an eleven-vertex variant has no crossing edges, and zeros exist for every maximum degree from three upwards. Every path, in every placement, has amplitude of modulus at least one, with equality only for straight paths; so among trees, universal nonvanishing holds exactly when the maximum degree is at most two. The real-part bound holds on planar paths but fails on a thirteen-vertex path and a fourteen-vertex helix. Conjecture D fails for a rank-two integer matrix from a tree."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24731711"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24731711"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24731710"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/tree-amplitude-zeros-path-modulus-bound"
+url: "https://evidencepress.org/releases/tree-amplitude-zeros-path-modulus-bound/"
+license: CC0-1.0
+keywords:
+  - Atiyah configuration problem
+  - Malkoun conjectures
+  - spinors
+  - trees
+  - exact computation
+preferred-citation:
+  type: article
+  title: "Zeros of tree amplitudes and a modulus bound for paths"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24731711"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

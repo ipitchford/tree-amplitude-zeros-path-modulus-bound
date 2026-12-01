@@ -1,0 +1,975 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor}
+\definecolor{ink}{HTML}{34233D}
+\definecolor{link}{HTML}{476F6A}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\J}{\mathsf J}
+\newcommand{\bvec}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\title{\textbf{Zeros of tree amplitudes and a modulus bound for paths}\\[4pt]
+\large Malkoun's tree conjectures fail from maximum degree three,\\
+while every path keeps amplitude of modulus at least one}
+\author{Anonymous}
+\date{25 November 2026\\ DOI 10.5281/zenodo.24731711}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Malkoun attached a complex number, the \emph{amplitude}, to every placement of
+the vertices of a finite graph in three-dimensional space, generalising the
+Atiyah determinant of a configuration of points. He conjectured that the
+amplitude never vanishes, that its modulus is at least one, and that on trees
+its real part is at least one. For complete graphs the first two statements
+were recently refuted by Eickhoff's singular Atiyah configurations; the
+tree statements were open. We show that they fail on trees, and we identify
+where on trees they hold.
+
+A tree with ten vertices and maximum degree three has a planar placement of
+distinct points with amplitude exactly zero: after eliminating the six
+leaves, the amplitude is the permanent of a \(3\times3\) matrix whose only
+nonzero permutation products are \(27\) and \(-27\). An eleven-vertex
+variant is a zero with no crossing or overlapping edges, and for every
+maximum degree \(\Delta\ge3\) there are trees of maximum degree \(\Delta\)
+with such zeros. In the other direction, every path, of any length and in
+any placement, has amplitude of modulus at least one; a \(2\times2\)
+transfer-matrix argument gives a lower bound in terms of the turning angles,
+and the modulus equals one only for straight paths. Hence, among trees, universal
+nonvanishing holds precisely when the maximum degree is at most two. The
+real-part bound holds on all planar paths, but fails on a nonplanar
+thirteen-vertex path, and a fourteen-vertex helix even has negative real
+part. So on paths the modulus bound holds while the real-part bound does
+not. As a corollary, the associated
+permutation-sum inequality fails already for a real integer matrix of rank
+two built from a tree.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+This section explains the problem, what was known, and what is new.
+
+\paragraph{The problem.}
+In 2001 Atiyah proposed an explicit way to attach, to any \(n\) distinct
+points in \(\R^3\), \(n\) polynomials built from the directions between the
+points, and conjectured that these polynomials are always linearly
+independent. Atiyah and Sutcliffe sharpened this into inequalities for a
+normalised determinant \(D\), conjecturing \(|D|\ge1\)
+\cite{AtiyahSutcliffe}. The conjectures were proved for four points and
+studied for over two decades.
+
+Malkoun generalised the construction from the complete graph to an arbitrary
+finite simple graph \(G\) \cite{Malkoun}. A placement
+\(\mathbf x:V(G)\to\R^3\) in which adjacent vertices are distinct gives one
+unit spinor in \(\C^2\) for each direction along an edge; these spinors are
+symmetrised at every vertex and contracted along every edge, yielding a
+complex number \(\A_G(\mathbf x)\), the \emph{\(G\)-amplitude}. For the
+complete graph \(K_n\) it is a positive multiple of the Atiyah--Sutcliffe
+determinant. Malkoun's conjectures are
+\[
+ \textbf{A: }\A_G(\mathbf x)\ne0,\qquad
+ \textbf{B: }|\A_G(\mathbf x)|\ge1,\qquad
+ \textbf{C: }\Rea\A_T(\mathbf x)\ge1\ \text{for every tree }T,
+\]
+for all graphs and admissible placements; C implies A and B on trees. He
+also proposed a matrix inequality, Conjecture~D (Section~\ref{sec:gram}),
+that would imply C.
+
+\paragraph{Why trees.}
+Trees are the natural testing ground. On a tree the edge directions can be
+chosen independently, since there is no cycle to close, so the amplitude
+becomes a function of free unit vectors. Malkoun proved C for stars, using
+Marcus's permanent inequality, and for paths with at most five vertices by
+direct algebraic arguments, using Lieb's permanental inequality for four
+vertices \cite{Malkoun}. His random simulations found
+no connected graph with at most six vertices violating \(\Rea\A\ge1\). He
+showed that the real-part bound fails for some \emph{disconnected} graphs,
+because amplitudes multiply over components and phases accumulate, and asked
+whether it holds for connected graphs \cite[Section~6]{Malkoun}.
+
+\paragraph{What was known before this paper.}
+Eickhoff constructed arbitrarily large configurations of distinct points,
+including planar ones, whose Atiyah polynomials are linearly dependent
+\cite{Eickhoff}. Since \(\A_{K_n}\) is a positive multiple of the
+Atiyah--Sutcliffe determinant, this already refutes Conjectures A and B for
+complete graphs; we claim no priority for that. (The current version of
+Eickhoff's preprint, its second, concerns complete graphs only.) Conjecture D was refuted by
+the trureturing project with a complex block-diagonal matrix of order \(45\)
+and rank \(30\) \cite{TrureD,TrureBlueprint}. One can check that its
+blocks are the matrices of fifteen disjoint four-vertex paths, so it is the
+matrix form of Malkoun's disconnected phase mechanism; it says nothing about C, and the account
+leaves the real and rank-two cases open. Conjecture D was a sufficient
+condition only, so its failure does not decide C.
+
+\paragraph{What is new.}
+\begin{enumerate}
+\item \emph{Zeros on trees} (Section~\ref{sec:zero}). A ten-vertex tree of
+maximum degree three has a planar placement of distinct points with
+\(\A=0\) (Theorem~\ref{thm:zero}); the proof is a \(3\times3\) permanent
+equal to \(27-27\). An eleven-vertex variant has no crossing or overlapping
+edges (Proposition~\ref{prop:embeddedzero}). For every \(\Delta\ge3\) there
+are such zeros on trees of maximum degree exactly \(\Delta\)
+(Theorem~\ref{thm:everydegree}). Conjectures A, B and C therefore fail on
+trees.
+\item \emph{A modulus bound for all paths} (Section~\ref{sec:path}). Every
+path satisfies
+\[|\A|\ge\prod_k\bigl(r_k+\sqrt{1-r_k+r_k^2}\bigr)\ge1,\]
+where \(r_k\) measures the \(k\)-th turning angle, with equality exactly for
+straight paths (Theorem~\ref{thm:path}). Planar paths have real amplitude
+\(\A\ge1\). Together with item 1: among trees, universal nonvanishing holds
+exactly when the maximum degree is at most two
+(Corollary~\ref{cor:degree}).
+\item \emph{Phase without modulus} (Section~\ref{sec:helix}). The real-part
+bound fails even on paths, where the modulus bound of item 2 holds: on a
+thirteen-vertex path (\(\Rea\A\approx0.973\)) and on a fourteen-vertex
+rational helix (\(\Rea\A<0\)). Malkoun's question whether \(\Rea\A\ge1\)
+holds for connected graphs already has a negative answer from Eickhoff's
+complete-graph zeros and from item 1; the point here is that the failure
+persists on the trees where the modulus cannot be small.
+\item \emph{Consequences} (Sections~\ref{sec:gram} and \ref{sec:families}).
+Conjecture D fails for a real integer positive semidefinite matrix of rank
+two that comes from a connected tree; and subdivided stars with five or more
+arms give further explicit zeros and modulus violations.
+\end{enumerate}
+These results concern Malkoun's generalisation on trees. They give no new
+information about the original Atiyah--Sutcliffe problem for complete
+graphs, which Eickhoff's work already settles in the negative.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:definition} fixes notation and the elimination of leaves.
+Section~\ref{sec:zero} proves the zeros, Section~\ref{sec:gram} the matrix
+consequence, Section~\ref{sec:path} the path theorem and
+Section~\ref{sec:helix} the real-part counterexamples on paths.
+Section~\ref{sec:families} treats subdivided stars, and
+Section~\ref{sec:open} describes the exact checks and open problems.
+
+\section{Definition, notation and leaf elimination}\label{sec:definition}
+
+This section states Malkoun's definition in the form used throughout and
+proves the one local identity on which the zeros rest.
+
+\paragraph{Spinors.}
+For \(z=(z_1,z_2)^T\in\C^2\) set
+\[
+ Jz=(-\overline{z_2},\overline{z_1})^T,\qquad
+ \omega(z,w)=z_1w_2-z_2w_1,\qquad
+ \langle z,w\rangle=\overline{z_1}w_1+\overline{z_2}w_2 .
+\]
+The inner product is conjugate-linear in its first argument. For every
+\(z,w\),
+\[
+ \omega(z,Jz)=|z|^2,\qquad \omega(z,Jw)=\langle w,z\rangle,\qquad
+ \omega(Jz,Jw)=\overline{\omega(z,w)}. \tag{2.1}
+\]
+The unit direction (Bloch vector) of a nonzero spinor is
+\[
+ n(z)=\frac{1}{|z|^2}\left(2\Rea(\overline{z_1}z_2),
+ 2\Ima(\overline{z_1}z_2),|z_1|^2-|z_2|^2\right),\qquad n(Jz)=-n(z).
+ \tag{2.2}
+\]
+A unit spinor \(z\) is a \(+1\) eigenvector of \(n(z)\cdot\vec\sigma\), as in
+Malkoun's definition \cite[eq.~(5)]{Malkoun}. Real spinors have directions
+in the plane \(y=0\).
+
+\paragraph{The amplitude.}
+Let \(G\) be a finite simple graph and \(\mathbf x\) a placement with
+distinct endpoints on every edge; nonadjacent vertices may coincide. Such
+placements are called \emph{admissible}.
+Orient every edge \(e=(v,w)\) and let \(z_e\) be a unit spinor with
+\(n(z_e)\) the direction from \(\mathbf x(v)\) to \(\mathbf x(w)\); we call it
+the \emph{forward spinor} of \(e\). Each edge has two \emph{half-edges}: the
+one at \(v\) carries \(z_e\), the one at \(w\) carries \(Jz_e\), which points
+back. At a vertex of degree \(d\), sum the tensor products of its \(d\)
+half-edge spinors over all \(d!\) ways of placing them in its \(d\) slots,
+without a factor \(1/d!\). Then contract the two slots of every edge with
+\(\omega\), source slot first. The resulting scalar is \(\A_G(\mathbf x)\).
+This is Malkoun's definition \cite[eqs.~(8),(13)]{Malkoun}: his edge
+denominators \(\omega(\psi_{vw},\psi_{wv})\) equal one because
+\(\omega(z,Jz)=1\) for unit \(z\). The value is independent of the
+orientation and of the phases of the spinors \cite[Section~2]{Malkoun}.
+
+Two facts are used repeatedly. First, \(\A_G\) depends on the placement
+only through the edge directions. Second, on a tree every list of unit edge
+directions is realised: fix a root and place each child at a positive
+distance from its parent in the prescribed direction. Lengths are free, so
+the vertices can always be made pairwise distinct as well.
+
+\paragraph{Messages.}
+We evaluate amplitudes by eliminating vertices from the leaves inward. When
+a subtree hanging below a slot has been fully contracted, what remains in
+that slot is a vector of \(\C^2\), the \emph{message} of the subtree. The
+contraction is linear in every message. For a leaf reached along an edge
+with forward spinor \(z\), the message is \(Jz\).
+
+\begin{lemma}[Eliminating two equal leaves]\label{lem:cherry}
+Let a vertex be reached from its parent along forward spinor \(z\), and let
+it have exactly two further edges, both to leaves, both with forward spinor
+\(u=az+bJz\), \(|a|^2+|b|^2=1\). Its message to the parent is
+\[
+ m=2Jz+4\bar b\,u. \tag{2.3}
+\]
+For real \(a,b\), \(m=4ab\,z+(2+4b^2)Jz\).
+\end{lemma}
+\begin{proof}
+The vertex symmetrises \(Jz,u,u\). A leaf slot contracts with its leaf
+message \(Ju\) by \(\omega(s,Ju)=\langle u,s\rangle\). The two placements
+that put \(Jz\) in the parent slot contribute \(\langle u,u\rangle^2Jz=Jz\)
+each. The other four put \(u\) in the parent slot and \(Jz\) in one leaf
+slot; each contributes \(\langle u,Jz\rangle\langle u,u\rangle u=\bar b u\).
+\end{proof}
+
+\section{Zeros on trees}\label{sec:zero}
+
+This section gives the ten-vertex zero, removes its overlapping edges, and
+extends it to every larger order and every maximum degree.
+
+Let \(T_\circ\) be the tree with a root \(o\), three neighbours
+\(v_0,v_1,v_2\), and two leaves \(w_{j,1},w_{j,2}\) attached to each
+\(v_j\). It has ten vertices and degree sequence \((3,3,3,3,1,1,1,1,1,1)\).
+For \(j=0,1,2\) let
+\[
+ z_j=\bvec{\cos(j\pi/3)\\\sin(j\pi/3)},\qquad
+ u_j=\frac{\sqrt3}{2}z_j+\frac12Jz_j. \tag{3.1}
+\]
+Use \(z_j\) on \(o\to v_j\) and \(u_j\) on both edges \(v_j\to w_{j,k}\).
+In the plane \(y=0\) these directions are \(n(z_j)\), at angles
+\(0,2\pi/3,4\pi/3\), and \(n(u_j)\), turned by \(\pi/3\) from \(n(z_j)\).
+
+\begin{theorem}[Ten-vertex zero]\label{thm:zero}
+These directions are realised by a planar placement of ten distinct points
+with \(\A_{T_\circ}=0\). In particular Malkoun's Conjectures A, B and C fail
+on a tree of maximum degree three.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:cherry} with \(a=\sqrt3/2\), \(b=1/2\) gives the message
+\(m_j=\sqrt3\,z_j+3Jz_j\) of branch \(j\). The root symmetrises the three
+spinors \(z_0,z_1,z_2\) against these messages, so
+\(\A_{T_\circ}=\operatorname{per}K\) with \(K_{ij}=\omega(z_i,m_j)\). Since
+\(\omega(z_i,z_j)=\sin((j-i)\pi/3)\) and
+\(\omega(z_i,Jz_j)=\langle z_j,z_i\rangle=\cos((j-i)\pi/3)\),
+\[
+ K=\begin{pmatrix}3&3&0\\0&3&3\\-3&0&3\end{pmatrix}. \tag{3.2}
+\]
+Of the six permutation products, the identity gives \(27\), the cyclic
+permutation \((1\,2\,3)\) gives \(3\cdot3\cdot(-3)=-27\), and the other four
+each contain a zero entry. Hence \(\A_{T_\circ}=0\).
+
+For the placement take
+\[
+ \mathbf x(o)=0,\quad \mathbf x(v_j)=n(z_j),\quad
+ \mathbf x(w_{j,k})=n(z_j)+k\,n(u_j),\qquad k=1,2. \tag{3.3}
+\]
+The coordinates are listed in Table~\ref{tab:coords}. The middle vertices
+lie at distance \(1\) from the origin and the leaves \(w_{j,1}\),
+\(w_{j,2}\) at distances \(\sqrt3\) and \(\sqrt7\). Within each of these
+three circles the points are rotations of one another by \(2\pi/3\), so all
+ten points are distinct.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Coordinates \((x,z)\) of the ten-vertex zero in the plane
+\(y=0\).}\label{tab:coords}
+\begin{tabular}{c r r @{\qquad} c r r}
+\toprule Vertex & \(x\) & \(z\) & Vertex & \(x\) & \(z\)\\ \midrule
+\(o\)&0&0 & \(w_{1,1}\)&\(\sqrt3/2\)&\(-3/2\)\\
+\(v_0\)&0&1 & \(w_{1,2}\)&\(\sqrt3/2\)&\(-5/2\)\\
+\(w_{0,1}\)&\(\sqrt3/2\)&\(3/2\) & \(v_2\)&\(-\sqrt3/2\)&\(-1/2\)\\
+\(w_{0,2}\)&\(\sqrt3\)&2 & \(w_{2,1}\)&\(-\sqrt3\)&0\\
+\(v_1\)&\(\sqrt3/2\)&\(-1/2\) & \(w_{2,2}\)&\(-3\sqrt3/2\)&\(1/2\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+The two leaf edges at \(v_j\) have the same direction and lengths one and
+two, so the leaf \(w_{j,1}\) lies in the interior of the edge
+\(v_jw_{j,2}\). Malkoun's configuration space allows this, since it only
+requires adjacent vertices to be distinct, and no vertices coincide. The
+next two propositions remove this degenerate feature.
+\end{remark}
+
+\begin{proposition}[Separated leaves]\label{prop:split}
+The tree \(T_\circ\) has a planar straight-line drawing, with no
+intersections other than shared endpoints of incident edges, whose
+amplitude is
+\[
+ \A_{T_\circ}=\frac{13821}{31250}=0.442272<1. \tag{3.4}
+\]
+\end{proposition}
+\begin{proof}
+Keep \(z_j\) and give the two leaf edges at \(v_j\) the forward spinors
+\[
+ u_{j,\pm}=R_{\pi/6\pm\varepsilon}z_j,\qquad
+ R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\
+ \sin\theta&\cos\theta\end{pmatrix},\qquad c=\cos2\varepsilon,\quad
+ 0<\varepsilon<\frac\pi6. \tag{3.5}
+\]
+With \(b_\pm=\sin(\pi/6\pm\varepsilon)\), the six placements at \(v_j\) give
+the message
+\[
+ (1+c^2)Jz_j+(b_++cb_-)u_{j,+}+(b_-+cb_+)u_{j,-}
+ =s(c)Jz_j+t(c)z_j, \quad s(c)=2+2c^2-c,\ t(c)=\sqrt3\,c. \tag{3.6}
+\]
+(At \(c=1\) this is Lemma~\ref{lem:cherry}.) The root permanent becomes
+\[
+ \A_{T_\circ}=\tfrac32s(c)\bigl(s(c)^2-3t(c)^2\bigr)
+ =6(c-1)^2(c^2+c+1)(2c^2-c+2), \tag{3.7}
+\]
+and \(c=9/10\) gives (3.4).
+
+For the drawing, use root edges of length one; place \(w_{j,1}\) at distance
+one from \(v_j\) along \(u_{j,+}\) and \(w_{j,2}\) at distance two along
+\(u_{j,-}\). Measured from the direction of the root
+edge \(ov_j\), the two leaf directions turn by \(\pi/3\pm2\varepsilon\), both
+strictly between \(0\) and \(2\pi/3\). Along a ray that leaves \(v_j\) at
+such a turning angle \(\alpha\), the polar angle about \(o\) increases
+strictly from that of \(v_j\) towards that of \(v_j\) plus \(\alpha\), never
+reaching it. Branch \(j\) therefore lies in the half-open sector of polar
+angles \([2j\pi/3,\,2j\pi/3+\pi/3+2\varepsilon)\), meeting the ray of
+\(ov_j\) only on that edge. These three sectors are disjoint, and within a
+branch the two leaf edges have different directions from the common point
+\(v_j\). Hence no two edges meet except at a shared endpoint.
+\end{proof}
+
+By continuity, the strict inequality \(|\A|<1\) persists on an open set of
+three-dimensional placements of \(T_\circ\).
+
+\begin{proposition}[An embedded planar zero]\label{prop:embeddedzero}
+An eleven-vertex tree of maximum degree three has a planar straight-line
+drawing with amplitude zero in which edges meet only at shared endpoints.
+\end{proposition}
+\begin{proof}
+Start from Proposition~\ref{prop:split} with \(c=9/10\), so
+\(\sin2\varepsilon=\sqrt{19}/10\), and write \(v=u_{0,-}\). At the endpoint
+\(p\) of the \(v\)-edge attach a new edge of length one with forward spinor
+\[
+ w=\frac{v+\eta Jv}{\sqrt{1+\eta^2}},\qquad \eta\in\R. \tag{3.8}
+\]
+Eliminating the new leaf, \(p\) symmetrises \(Jv\) and \(w\) against the
+leaf message \(Jw\). Placing \(Jv\) in the parent slot gives \(Jv\); placing
+\(w\) there gives \(\omega(Jv,Jw)\,w=\eta(1+\eta^2)^{-1/2}w\). So the message
+of \(p\) is
+\[
+ Jv+\frac{\eta}{\sqrt{1+\eta^2}}\,w=
+ \frac{(1+2\eta^2)Jv+\eta v}{1+\eta^2}. \tag{3.9}
+\]
+Since the amplitude is linear in this message,
+\[
+ \A(\eta)=\frac{F_0+F_1\eta+2F_0\eta^2}{1+\eta^2}, \tag{3.10}
+\]
+where \(F_0=13821/31250\) is the amplitude of Proposition~\ref{prop:split}
+(message \(Jv\) at \(p\)) and \(F_1\) is the amplitude of the same
+ten-vertex placement with the message at \(p\) replaced by \(v\). Expanding
+the three branch messages and the root permanent over
+\(\mathbb Q(\sqrt3,\sqrt{19})\) gives
+\[
+ F_1=\frac{729513\sqrt3}{100000}+\frac{66381\sqrt{19}}{500000}. \tag{3.11}
+\]
+The supplementary script reproduces \(F_0\) and \(F_1\) exactly from raw
+spinors with entries in \(\mathbb Q(\sqrt3,\sqrt{19})\). With the rational
+enclosures \(1.73205<\sqrt3<1.73206\) and \(4.35889<\sqrt{19}<4.35890\), the
+numerator \(N(\eta)=2F_0\eta^2+F_1\eta+F_0\) is negative at
+\(\eta=-17/500\) and positive at \(\eta=-33/1000\), and \(N'>0\) between
+them. So \(N\) has exactly one root
+\[
+ \eta_*=\frac{-F_1+\sqrt{F_1^2-8F_0^2}}{4F_0}\in
+ \left(-\frac{17}{500},-\frac{33}{1000}\right), \tag{3.12}
+\]
+and \(\A(\eta_*)=0\).
+
+It remains to show that the drawing is embedded. The supplementary
+certificate uses rational interval arithmetic, with \(\eta\) ranging over
+the whole interval in (3.12). It separates all \(55\) pairs of vertices;
+for each of the \(32\) pairs of nonincident edges, it places both endpoints
+of one segment strictly on one side of the line through the other; and for
+each of the \(13\) pairs of incident edges, the orientation determinant is
+nonzero. Hence, for every \(\eta\) in that interval, the eleven points are
+distinct and the edges meet only at shared endpoints.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/ten_vertex_configurations.pdf}
+\caption{Left: the ten-vertex zero of Theorem~\ref{thm:zero}; the short and
+long leaf edges at each \(v_j\) overlap. Right: the eleven-vertex zero of
+Proposition~\ref{prop:embeddedzero}, with no crossings; \(t\) is the added
+leaf. Both amplitudes are exactly zero; the drawing uses decimal
+coordinates.}\label{fig:zeros}
+\end{figure}
+
+The remaining results of this section rest on one more local identity.
+
+\begin{lemma}[Appending a straight star]\label{lem:star}
+Let \(\ell\) be a leaf reached along forward spinor \(z\). Attach
+\(k\ge1\) new leaves to \(\ell\), each along an edge with forward spinor
+\(z\). The amplitude is multiplied by \(k!\).
+\end{lemma}
+\begin{proof}
+At \(\ell\) the half-edge spinors are \(Jz\), towards the parent, and \(k\)
+copies of \(z\). A new leaf has message \(Jz\), and a child slot of \(\ell\)
+holding \(s\) contracts to \(\omega(s,Jz)\), which is \(1\) for \(s=z\) and
+\(0\) for \(s=Jz\). So the surviving placements put \(Jz\) in the parent
+slot, and there are \(k!\) of them. The message of \(\ell\) is \(k!\,Jz\),
+which is \(k!\) times its message before the leaves were attached.
+\end{proof}
+
+For an embedded drawing the new edges must not overlap, so we also need
+a version with slightly different directions. It uses the reflection
+symmetry of a planar placement.
+
+\begin{lemma}[Appending a symmetric star]\label{lem:symstar}
+In a planar placement with real spinors, let \(\ell\) be a leaf reached
+along forward spinor \(z\). Attach \(k\ge1\) new leaves to \(\ell\) along
+the real spinors \(c_i=R_{\beta_i}z\), \(i=1,\ldots,k\), where the multiset
+\(\{\beta_i\}\) is symmetric under \(\beta\mapsto-\beta\) and
+\(|\beta_i|\le1/(4k)\). Then the amplitude is multiplied by a real number
+\(\lambda\ge\frac{13}{16}\,k!>0\).
+\end{lemma}
+\begin{proof}
+Let \(S\) be the real reflection with \(Sz=z\) and \(SJz=-Jz\). On real
+vectors \(J\) is the rotation by \(\pi/2\), so \(JS=-SJ\); also
+\(\omega(Sx,Sy)=-\omega(x,y)\), since \(\omega\) is a determinant, and
+\(SR_\beta z=R_{-\beta}z\). Write \(M(c_1,\ldots,c_k)\) for the message of
+\(\ell\): the sum over placements of \(\{Jz,c_1,\ldots,c_k\}\) in the
+parent slot and the \(k\) child slots, each child slot holding \(s\)
+contributing \(\omega(s,Jc_i)\), of the vector left in the parent slot. The
+contents \(\{Jz,Sc_i\}\) are \(S\) applied to \(\{-Jz,c_i\}\), and
+\(\omega(St,JSc)=\omega(St,-SJc)=\omega(t,Jc)\). Since every placement uses
+\(-Jz\) exactly once and \(M\) is multilinear, \(M(Sc_1,\ldots,Sc_k)=
+-S\,M(c_1,\ldots,c_k)\). By symmetry of the multiset the left side equals
+\(M(c_1,\ldots,c_k)\), so \(M=-SM\), that is, \(M=\lambda Jz\) with
+\(\lambda\) real. The amplitude is linear in the message of \(\ell\), which
+was \(Jz\) before, so it is multiplied by \(\lambda\).
+
+Since \(\omega(s,Jc_i)=\langle c_i,s\rangle\), we get
+\(\lambda=\langle Jz,M\rangle=\operatorname{per}\Gamma\), where \(\Gamma\)
+is the Gram matrix of \(Jz,c_1,\ldots,c_k\). Its entries are
+\(\langle c_i,c_j\rangle=\cos(\beta_i-\beta_j)\ge\cos(2\beta_0)\) and
+\(|\langle Jz,c_i\rangle|=|\sin\beta_i|\le\sin\beta_0\), where
+\(\beta_0=1/(4k)\), and \(\Gamma_{00}=1\). The \(k!\) permutations fixing
+the index of \(Jz\) contribute at least \(k!\cos^k(2\beta_0)\ge
+k!(1-2k\beta_0^2)\ge k!\,(1-\frac1{8k})\). Each of the other \(k\cdot k!\)
+permutations uses two entries from the row and column of \(Jz\), so its
+modulus is at most \(\sin^2\beta_0\le\beta_0^2=1/(16k^2)\). Hence
+\(\lambda\ge k!\,(1-\frac1{8k}-\frac1{16k})\ge\frac{13}{16}\,k!\).
+\end{proof}
+
+\begin{corollary}[Every larger order]\label{cor:orders}
+For every \(N\ge10\) there is a tree on \(N\) vertices of maximum degree
+three with a planar placement of \(N\) distinct points and amplitude zero.
+For every \(N\ge11\) the drawing can be chosen with edges meeting only at
+shared endpoints.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:star} with \(k=1\) repeatedly, continuing straight on
+from an outer leaf; in Table~\ref{tab:coords}, continue from \(w_{0,2}\),
+whose distance from \(o\) strictly increases along its own direction. For
+the embedded case, start from Proposition~\ref{prop:embeddedzero}. A leaf
+lies at positive distance from every edge not incident to it, so a
+sufficiently short straight tail beyond it, subdivided as often as needed,
+creates no intersections.
+\end{proof}
+
+\begin{theorem}[Zeros in every maximum degree]\label{thm:everydegree}
+Let \(\Delta\ge3\). There is a tree of maximum degree \(\Delta\) on
+\(9+\Delta\) vertices with a planar placement of distinct points and
+amplitude zero, and a tree of maximum degree \(\Delta\) on \(10+\Delta\)
+vertices with a planar straight-line drawing, edges meeting only at shared
+endpoints, and amplitude zero.
+\end{theorem}
+\begin{proof}
+Let \(k=\Delta-1\ge2\). (For \(\Delta=3\), Theorem~\ref{thm:zero} and
+Proposition~\ref{prop:embeddedzero} already give ten and eleven vertices.)
+
+\emph{Placement with distinct points.} In \(T_\circ\) attach \(k\) leaves to
+\(w_{0,2}\), all in its own direction \(n(u_0)\), at distances
+\(1,2,\ldots,k\) beyond it. By Lemma~\ref{lem:star} the amplitude is
+\(k!\cdot0=0\). The new points lie on a ray along which the distance from
+\(o\) increases strictly, so all \(9+\Delta\) points are distinct, and
+\(w_{0,2}\) has degree \(\Delta\).
+
+\emph{Embedded drawing.} Take the eleven-vertex zero of
+Proposition~\ref{prop:embeddedzero}, at \(\eta=\eta_*\), and let
+\(\ell=w_{1,1}\), reached along \(z=u_{1,+}\). Choose \(k\) distinct angles
+\(\beta_i\), symmetric under \(\beta\mapsto-\beta\), with
+\(|\beta_i|\le1/(4k)\), and attach \(k\) leaves to \(\ell\) along the real
+spinors \(R_{\beta_i}z\), all at a common small distance \(h>0\). By
+Lemma~\ref{lem:symstar} the amplitude is \(\lambda\cdot0=0\).
+
+The new edges leave \(\ell\) in the distinct directions \(n(z)\) turned by
+\(2\beta_i\), with \(|2\beta_i|\le1/(2k)<\pi/2\), while the only old edge at
+\(\ell\) leaves it in direction \(-n(z)\). So the new edges meet each other
+and the old edge only at \(\ell\). The leaf \(\ell\) is at positive distance
+from every edge and vertex not incident to it; taking \(h\) smaller than
+that distance, the new edges meet nothing else. The drawing has
+\(11+k=10+\Delta\) vertices, and \(\ell\) has degree \(\Delta\).
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:spider} below gives a second family of zeros for
+maximum degree \(\Delta\ge5\), on subdivided stars with \(2\Delta+1\)
+vertices. The supplementary script checks the case of
+Theorem~\ref{thm:everydegree} with distinct points for \(\Delta=3,4,5\)
+directly from the original definition, in exact arithmetic over
+\(\mathbb Z[\sqrt3]\), and checks Lemma~\ref{lem:symstar} exactly for
+\(k=2,\ldots,6\) with the rational choice
+\(\tan(\beta/2)\in\{\pm j/(10k^2)\}\), together with \(\beta=0\) when \(k\) is
+odd.
+\end{remark}
+
+\section{Consequence for the matrix conjecture}\label{sec:gram}
+
+This section translates the ten-vertex zero into Malkoun's matrix
+Conjecture~D.
+
+Let \(P\) and \(Q\) be the groups of all permutations of
+\(\{0,\ldots,m-1\}\) that preserve the classes of two given partitions,
+and for an \(m\times m\) matrix \(H\) put
+\[
+ f_{P,Q}(H)=\sum_{\sigma\in P}\sum_{\tau\in Q}
+ \prod_{i=0}^{m-1}H_{\sigma(i),\tau(i)}. \tag{4.1}
+\]
+Conjecture D \cite[Section~4]{Malkoun} asserts that
+\(\Rea f_{P,Q}(H)\ge|P\cap Q|\prod_iH_{ii}\) for every Hermitian positive
+semidefinite \(H\). For a tree, Malkoun orients the edges by levels from a
+root, alternately away from and towards it, and takes \(P\) and \(Q\) to be
+the groups of the partitions of the edges by their source and by their
+target vertex. Each edge contraction then becomes an entry of the Gram
+matrix \(G\), \(G_{ab}=\langle z_a,z_b\rangle\), of the forward spinors, by
+\(\omega(z_a,Jz_b)=\langle z_b,z_a\rangle\). Malkoun's proof of his
+Theorem~4.1 records the identity as \(\A_T=f_{P,Q}(H)\) with
+\(H=(\langle\psi_a,\psi_b\rangle)\). With the conventions above the same
+computation gives \(\A_T=\overline{f_{P,Q}(G)}\). The two forms differ at
+most by complex conjugation, which changes neither real parts nor anything
+when \(G\) is real.
+
+Apply this to Theorem~\ref{thm:zero} with root \(o\). The root edges point
+outwards with spinors \(z_0,z_1,z_2\). The leaf edges point inwards, with
+forward spinors \(Ju_j=R_{2\pi/3}z_j\); explicitly, \(Ju_0=z_2\),
+\(Ju_1=-z_0\) and \(Ju_2=-z_1\). Put
+\[
+ B=\begin{pmatrix}2&1&-1\\1&2&1\\-1&1&2\end{pmatrix},\quad
+ \kappa=(0,1,2,2,2,0,0,1,1),\quad H_{ij}=B_{\kappa_i\kappa_j}. \tag{4.2}
+\]
+Here \(B\) is twice the Gram matrix of \(z_0,z_1,z_2\). Edges \(0,1,2\) are
+the root edges and edges \(3,\ldots,8\) the leaf edges of branches
+\(0,0,1,1,2,2\). The only non-singleton class of \(P\) is \(\{0,1,2\}\); the
+classes of \(Q\) are \(\{0,3,4\},\{1,5,6\},\{2,7,8\}\).
+
+\begin{corollary}\label{cor:gram}
+The integer matrix \(H\) is positive semidefinite of rank two, with nonzero
+eigenvalues \(9,9\), and
+\[
+ f_{P,Q}(H)=0,\qquad |P\cap Q|=1,\qquad \prod_iH_{ii}=512. \tag{4.3}
+\]
+Thus Conjecture D fails for a real positive semidefinite matrix of rank two
+whose partitions come from a connected tree.
+\end{corollary}
+\begin{proof}
+Each label occurs three times in \(\kappa\) and \(B^2=3B\), so \(H^2=9H\) and
+\(\operatorname{tr}H=18\); this gives the spectrum. The matrix \(H/2\) is
+the Gram matrix of the forward spinors up to the signs \(-1\) on edges
+\(5,6,7,8\). Conjugating by a diagonal sign matrix multiplies each product
+in (4.1) by \(\prod_i\epsilon_{\sigma(i)}\epsilon_{\tau(i)}=1\), so
+\(f(H)=2^9f(G)=0\) by Theorem~\ref{thm:zero}. Every class of \(P\) meets
+every class of \(Q\) in at most one element, so \(P\cap Q\) is trivial.
+\end{proof}
+
+The \(6\cdot6^3=1296\) products in \(f(H)\) take the values
+\(-64,-16,8,32,128,512\) with multiplicities \(368,384,128,288,120,8\),
+which sum to zero with these weights. The trureturing account notes that
+adding a small multiple of the identity to its witness gives positive
+definite counterexamples \cite{TrureD}. The same device works here with a
+real matrix: \(H_+=40H+I_9\), with spectrum \(361,361,1,\ldots,1\),
+satisfies
+\[
+ f_{P,Q}(H_+)=141379059631752721
+ <150094635296999121=81^9=\prod_i(H_+)_{ii}. \tag{4.4}
+\]
+
+\section{Every path has modulus at least one}\label{sec:path}
+
+This section proves the positive result: on paths, the amplitude can never
+be small in modulus.
+
+Let a path have \(m\ge1\) edges, oriented from one end to the other, with
+unit forward spinors \(z_1,\ldots,z_m\) and directions \(d_k=n(z_k)\).
+Eliminating vertices from the first end, let \(q_k\) be the message in the
+source slot of edge \(k\). Then \(q_1=z_1\) and, contracting the two
+placements at the vertex between edges \(k\) and \(k+1\),
+\[
+ q_{k+1}=\omega(q_k,Jz_k)\,z_{k+1}+\omega(q_k,z_{k+1})\,Jz_k,\qquad
+ \A=\langle z_m,q_m\rangle. \tag{5.1}
+\]
+Write \(q_k=A_kz_k+B_kJz_k\) and \(z_{k+1}=a_kz_k+b_kJz_k\) with
+\(|a_k|^2+|b_k|^2=1\). Then \((A_1,B_1)=(1,0)\),
+\[
+ \bvec{A_{k+1}\\B_{k+1}}=T(a_k,b_k)\bvec{A_k\\B_k},\qquad
+ T(a,b)=\begin{pmatrix}1+|b|^2&-a\overline b\\ab&-a^2\end{pmatrix}, \tag{5.2}
+\]
+and \(\A=A_m\). The quantity \(r_k=|b_k|^2=(1-d_k\cdot d_{k+1})/2\) equals
+\(\sin^2(\theta_k/2)\), where \(\theta_k\) is the angle between consecutive
+directions; we call \(\theta_k\) the \(k\)-th turning angle.
+
+\begin{lemma}[Local expansion]\label{lem:transfer}
+Let \(\J=\operatorname{diag}(1,-1)\), \(r=|b|^2\) and
+\(g(r)=r+\sqrt{1-r+r^2}\). Then
+\[
+ T^*\J T-g(r)^2\J=
+ 2r\begin{pmatrix}
+ 1-\sqrt{1-r+r^2}&-a\overline b\\
+ -\overline a b&1+\sqrt{1-r+r^2}
+ \end{pmatrix}\succeq0, \tag{5.3}
+\]
+and \(g(r)^2\) is the largest \(\lambda\) with \(T^*\J T-\lambda\J\succeq0\).
+\end{lemma}
+\begin{proof}
+The identity is direct multiplication, using \(|a|^2=1-r\). The matrix on
+the right has nonnegative diagonal and determinant
+\(1-(1-r+r^2)-|ab|^2=0\), so it is positive semidefinite. For \(0<r<1\) its
+kernel contains a nonzero vector \((A,B)\) with
+\(|B/A|^2=(1-\sqrt{1-r+r^2})/(1+\sqrt{1-r+r^2})<1\); this vector has
+positive \(\J\)-norm, so any larger \(\lambda\) makes the form negative on
+it. At \(r=0\) and \(r=1\) the matrices are diagonal and the claim is
+immediate.
+\end{proof}
+
+\begin{theorem}[Path modulus bound]\label{thm:path}
+For every path and every admissible placement,
+\[
+ |\A|\ge\prod_{k=1}^{m-1}\Bigl(r_k+\sqrt{1-r_k+r_k^2}\Bigr)\ge1,
+ \tag{5.4}
+\]
+with \(|\A|=1\) exactly when all edge directions are equal (the path is
+straight and monotone). Moreover
+\[
+ |\A|^2\ \ge\ \prod_{k=1}^{m-1}(1+r_k)\ \ge\ 1+\sum_{k=1}^{m-1}
+ \sin^2(\theta_k/2). \tag{5.5}
+\]
+\end{theorem}
+\begin{proof}
+Let \(E_k=|A_k|^2-|B_k|^2\). Lemma~\ref{lem:transfer} gives
+\(E_{k+1}\ge g(r_k)^2E_k\), and \(E_1=1\). Since \(|\A|^2=|A_m|^2\ge E_m\),
+(5.4) follows. For \(r>0\), \(g(r)>1\), so \(|\A|=1\) forces every \(r_k=0\);
+conversely, if all \(r_k=0\) the recurrence keeps \((A_k,B_k)=(1,0)\). For
+(5.5), \(g(r)^2-1-r=2r\bigl(r-1+\sqrt{1-r+r^2}\bigr)\ge0\), because
+\(1-r+r^2\ge(1-r)^2\) for \(0\le r\le1\).
+\end{proof}
+
+Inequality (5.5) is a stability statement: if \(|\A|\le1+\delta\) then
+\(\sum_k\sin^2(\theta_k/2)\le2\delta+\delta^2\), so a path with amplitude
+close to one is close to straight in this summed sense.
+
+\begin{corollary}[Planar paths]\label{cor:planar}
+For every planar placement of a path, \(\A\) is real and
+\(\A\ge\prod_k\bigl(r_k+\sqrt{1-r_k+r_k^2}\bigr)\ge1\). Hence planar paths
+satisfy Conjecture~C.
+\end{corollary}
+\begin{proof}
+The amplitude is invariant under rotations of \(\R^3\)
+\cite[Proposition~2.4]{Malkoun}, so we may rotate the plane to \(y=0\) and
+choose real spinors; then \(a_k,b_k\), \(T\)
+and \(\A\) are real. We show by induction that \(A_k>0\). This holds for
+\(k=1\). By the proof of Theorem~\ref{thm:path}, \(E_k\ge1\), so
+\(|B_k|<|A_k|\). Since \(|a_kb_k|\le\frac12\),
+\(A_{k+1}=(1+b_k^2)A_k-a_kb_kB_k\) has the sign of \(A_k\). Hence
+\(\A=A_m=|\A|\), and (5.4) applies.
+\end{proof}
+
+\begin{corollary}[Degree dichotomy among trees]\label{cor:degree}
+Every tree of maximum degree at most two satisfies \(|\A_T|\ge1\), and in
+particular \(\A_T\ne0\), for every admissible placement. For every
+\(\Delta\ge3\) there is a tree of maximum degree \(\Delta\) with a planar
+placement of distinct points, and also one with an embedded planar drawing,
+whose amplitude is zero.
+\end{corollary}
+\begin{proof}
+A tree of maximum degree at most two is a path or a single vertex, whose
+empty contraction is one; apply Theorem~\ref{thm:path}. The second
+statement is Theorem~\ref{thm:everydegree}.
+\end{proof}
+
+The corollary is a statement about the class of trees with given maximum
+degree, not about individual trees: stars of every degree satisfy C
+\cite{Malkoun}.
+
+\section{The real-part bound fails on paths}\label{sec:helix}
+
+This section shows that the modulus bound of Section~\ref{sec:path} does
+not extend to the real part once a path leaves the plane. Phases can
+accumulate along a single connected path, as they do over the components of
+a disconnected graph \cite[Section~6]{Malkoun}.
+
+Let \(D=\operatorname{diag}(1,q)\) with \(|q|=1\). Then
+\(J(Dx)=\bar q\,D\,Jx\) and \(\omega(Dx,Dy)=q\,\omega(x,y)\). Consider the
+helical spinors
+\[
+ z_k=\bigl(\sqrt p,\ \sqrt{1-p}\,q^{k-1}\bigr)^T=D^{k-1}z_1,\qquad
+ 0<p<1. \tag{6.1}
+\]
+Let \(L_k\) denote the linear map \(q_k\mapsto q_{k+1}\) of (5.1). The two
+identities give \(L_kD^{k-1}=D^{k-1}L_1\). Writing \(q_k=D^{k-1}y_k\), we
+get \(y_{k+1}=My_k\) with \(M=D^{-1}L_1\), and since \(D\) is unitary,
+\(\A=\langle z_m,q_m\rangle=\langle z_1,y_m\rangle\). So the amplitude of
+the path with \(m\) edges is \(\Phi_m=z_1^*M^{m-1}z_1\), where, in the
+standard basis,
+\[
+ M=\begin{pmatrix}
+ p-q(1-p)&2\sqrt{p(1-p)}\\
+ 2\sqrt{p(1-p)}&(1-p)-\overline q\,p
+ \end{pmatrix}. \tag{6.2}
+\]
+Its trace and minus its determinant are
+\(t=1-p\overline q-(1-p)q\) and \(s=\overline q\,(p+(1-p)q)^2\). By the
+Cayley--Hamilton theorem,
+\[
+ \Phi_0=\Phi_1=1,\qquad \Phi_{m+2}=t\Phi_{m+1}+s\Phi_m, \tag{6.3}
+\]
+where \(\Phi_0=1\) is defined so that \(\Phi_2=z_1^*Mz_1=t+s\) fits the
+recurrence.
+
+\begin{proposition}[A rational helix]\label{prop:helix}
+Take \(p=9/10\) and \(q=(-3+4i)/5\), with thirteen edges of unit length.
+The directions
+\(d_k=\bigl(\tfrac35\Rea q^{k-1},\tfrac35\Ima q^{k-1},\tfrac45\bigr)\) are
+rational, the fourteen vertices are distinct because the last coordinate
+increases strictly, and
+\[
+ \Rea\A=-\frac{13788765954645623}{59604644775390625}<0,\qquad
+ \Ima\A=\frac{7794607707712151424}{298023223876953125}. \tag{6.4}
+\]
+\end{proposition}
+\begin{proof}
+Here \(t=\frac85+\frac{16}{25}i\) and \(s=-\frac{39}{125}-\frac{16}{25}i\).
+Evaluating (6.3) in exact rational arithmetic up to \(m=13\) gives (6.4).
+The direct recurrence (5.1) and the original definition, summed over all
+\(2^{12}\) vertex placements, give the same value.
+\end{proof}
+
+The modulus here is about \(26.2\), as Theorem~\ref{thm:path} requires; only
+the phase has turned. A smaller path already violates Conjecture C.
+
+\begin{proposition}[A thirteen-vertex path]\label{prop:path13}
+Let a path with twelve edges have forward spinors proportional to
+\[
+\begin{array}{llll}
+(16,\,11-46i), & (14,\,36+32i), & (12,\,-45+17i), & (10,\,34-35i),\\
+(13,\,5+48i), & (9,\,-39-30i), & (11,\,47+12i), & (12,\,-35+34i),\\
+(9,\,15-47i), & (13,\,22+43i), & (12,\,-48-3i), & (17,\,31-36i),
+\end{array}
+\]
+in this order, and any positive edge lengths. Then
+\[
+ \Rea\A=\frac{2757608913092836067184047895548745953}
+ {2834955469921214125274784707380953375}\approx0.97272<1. \tag{6.5}
+\]
+\end{proposition}
+\begin{proof}
+The value is computed exactly in \(\mathbb Q(i)\), both by the recurrence
+(5.1) and by summing the original definition over all \(2^{11}\) vertex
+placements; the two agree.
+\end{proof}
+
+These spinors were found by numerical minimisation of \(\Rea\A\) over paths
+of each length and then rounded to Gaussian integers. The same search found
+no path with at most twelve vertices and \(\Rea\A<1\). This is numerical
+evidence only; Malkoun's proof covers paths with at most five vertices.
+
+\section{Subdivided stars}\label{sec:families}
+
+This section gives a second, explicit family of zeros and two rational
+modulus violations.
+
+Let \(S_m\) be the star with \(m\) arms, each subdivided once, so that it has
+\(2m+1\) vertices and maximum degree \(m\). Use
+\(z_j=(\cos(j\pi/m),\sin(j\pi/m))^T\) on the root edges and
+\(u_j=az_j+bJz_j\), \(a,b\) real with \(a^2+b^2=1\), on the outer edges.
+Eliminating a leaf gives the message
+\[
+ m_j=Jz_j+b\,u_j=ab\,z_j+(1+b^2)Jz_j. \tag{7.1}
+\]
+
+\begin{proposition}\label{prop:spider}
+With \(d=1+b^2\) and \(c=ab\),
+\[
+ \A_{S_m}=\frac{m!}{2^{m-1}}\Rea(d+ic)^m. \tag{7.2}
+\]
+For every \(m\ge5\) the family contains a planar placement of distinct
+points with \(\A_{S_m}=0\).
+\end{proposition}
+\begin{proof}
+With \(\theta_j=j\pi/m\), the hub matrix has entries
+\(d\cos(\theta_i-\theta_j)-c\sin(\theta_i-\theta_j)\). It is the sum of two
+rank-one matrices built from \(e^{i\theta_j}\) and \(e^{-i\theta_j}\). In
+the expansion of the permanent, the terms using \(r\) copies of the first
+matrix have coefficient
+\[
+ r!(m-r)!\,e_r(e^{2i\theta_0},\ldots,e^{2i\theta_{m-1}})\,
+ e_r(e^{-2i\theta_0},\ldots,e^{-2i\theta_{m-1}}),
+\]
+where \(e_r\) is the elementary symmetric function. The points
+\(e^{2i\theta_j}\) are the \(m\)-th roots of unity, and
+\(\prod_j(1+te^{2\pi ij/m})=1-(-t)^m\), so \(e_r=0\) for \(0<r<m\). The two
+remaining terms are \(m!\,((d+ic)/2)^m\) and its conjugate.
+
+The ratio \(c/d=ab/(1+b^2)\) takes every value in \([0,1/(2\sqrt2)]\), the
+maximum being at \(b^2=1/3\). For \(m\ge5\),
+\(\tan(\pi/(2m))\le\tan(\pi/10)<1/(2\sqrt2)\), so we may choose \(b\) with
+\(\arg(d+ic)=\pi/(2m)\), taking the smaller admissible \(b^2\); then (7.2)
+vanishes. With unit edge lengths the middle vertices and the leaves form
+regular \(m\)-gons of radii \(1\) and \(2a>1\), so all points are distinct.
+\end{proof}
+
+For \(m=5\) and \(x=b^2\), formula (7.2) reads
+\[
+ \A_{S_5}=\tfrac{15}{2}(1+x)(16x^4+4x^3+x^2-6x+1). \tag{7.3}
+\]
+It equals \(-45/16\) at \(x=1/2\), and its zeros in \((0,1)\) are
+\[
+ x_\pm=\frac{-1+3\sqrt5\pm\sqrt{-50+26\sqrt5}}{16}, \tag{7.4}
+\]
+approximately \(0.1784704185\) and \(0.5350550731\) (Figure~\ref{fig:five}).
+Unlike (3.7), which has a double root at \(c=1\), these zeros are
+sign changes.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/five_arm_family.pdf}
+\caption{The amplitude (7.3) of the five-arm subdivided star as the outer
+edges are rotated. The two zeros \(x_\pm\) are sign changes; the shaded
+band marks \(|\A|<1\).}\label{fig:five}
+\end{figure}
+
+Two rational examples complete the picture. With root spinors proportional
+to \((1,0)\), \((3,2)\), \((1,3)\), \((-1,3)\), \((-3,2)\) and \(u_j=(2z_j+Jz_j)/\sqrt5\), the
+five-arm star has
+\[
+ \A=-\frac{169344}{203125},\qquad|\A|<1, \tag{7.5}
+\]
+and with \(u_j=(z_j+Jz_j)/\sqrt2\) it has \(\A=-1323/520\). An
+integer-coordinate realisation of the first, in the plane \(y=0\) with the
+root at the origin, has middle and leaf vertices
+\[
+\begin{array}{c|rr|rr}
+ \text{arm}&x_{\rm middle}&z_{\rm middle}&x_{\rm leaf}&z_{\rm leaf}\\\hline
+1&0&1&4&4\\2&12&5&68&-28\\3&6&-8&-8&-56\\
+4&-6&-8&-56&-8\\5&-12&5&-28&68
+\end{array}. \tag{7.6}
+\]
+
+\section{Exact checks and open problems}\label{sec:open}
+
+This section says what the supplementary scripts verify and lists the
+questions left open.
+
+\paragraph{Exact checks.}
+The supplementary programs use exact integer, rational and algebraic
+arithmetic and the Python standard library. The main checker evaluates the
+ten-vertex zero from the original definition, summing all \(1296\) vertex
+placements over \(\mathbb Z[\sqrt3]\), and independently through the
+integer matrix of Corollary~\ref{cor:gram}. It also checks (3.4), the
+coefficients (3.11), the root bracket (3.12) and the embedding certificate
+of Proposition~\ref{prop:embeddedzero}, the helix (6.4) by recurrence and by
+the original definition, Corollary~\ref{cor:gram} and (4.4), and the
+star examples (7.5). A second checker verifies Lemma~\ref{lem:star}, the
+distinct-point zeros of Theorem~\ref{thm:everydegree} for
+\(\Delta=3,4,5\), and Proposition~\ref{prop:path13}. The universal
+statements, namely Theorem~\ref{thm:path}, its corollaries, the
+continuity steps of Theorem~\ref{thm:everydegree} and
+Proposition~\ref{prop:spider}, rest on the written proofs, not on finite
+tests.
+
+\paragraph{Open problems.}
+Malkoun asked for the best constant \(c_G=\inf|\A_G|\) in terms of the
+structure of \(G\) \cite{Malkoun}. The results above leave the following
+tree questions open.
+
+\begin{problem}
+What is the smallest number of vertices of a tree admitting a placement
+with \(\A_T=0\)? The examples here have ten vertices. Malkoun's random
+simulations found no violation of \(\Rea\A\ge1\) on connected graphs with
+at most six vertices. Random sampling may miss zeros like that of
+Theorem~\ref{thm:zero}, where (3.7) has a double root.
+\end{problem}
+
+\begin{problem}
+Which trees satisfy \(|\A_T|\ge1\) for all placements? Paths and stars do.
+Do caterpillars of maximum degree three, whose non-leaf vertices form a
+path, also do so? The local factor of Lemma~\ref{lem:transfer} does not
+extend to a spine vertex with a pendant leaf: the transfer step can then
+leave the cone \(|B|\le|A|\), so a different invariant would be needed.
+\end{problem}
+
+\begin{problem}
+What is the smallest path violating Conjecture C? It has between six and
+thirteen vertices, and the numerical search of Section~\ref{sec:helix}
+suggests thirteen. Is there a cone of directions, narrower than a half
+space, within which every path satisfies \(\Rea\A\ge1\)?
+\end{problem}
+
+\begin{problem}
+Conjecture D was first posed on MathOverflow \cite{MalkounMO}. Does it hold
+for matrices of rank one, or for real matrices
+whose two partitions come from a path? Corollary~\ref{cor:gram} shows that
+rank two and a connected tree do not suffice.
+\end{problem}
+
+\paragraph{Summary.}
+On trees, Malkoun's amplitude separates modulus from phase. Along a path the
+\(\J\)-norm of the message only grows, so the modulus stays at least one;
+in the plane the phase cannot turn either. Out of the plane the phase turns
+freely and the real part can become negative. At a branching vertex several
+placements interfere, and the amplitude can vanish exactly, as the two
+cancelling products of (3.2) show.
+
+\section*{Statement on the use of AI}
+This manuscript was prepared with AI assistance, including literature
+search, mathematical reasoning, exact computation and drafting. The proofs
+and computations were checked internally, by independent reimplementation
+of the definition and by a structured review. No external peer review or
+proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\sloppy\raggedright
+\bibitem{AtiyahSutcliffe}
+M. Atiyah and P. Sutcliffe, \emph{The geometry of point particles},
+Proceedings of the Royal Society of London. Series A: Mathematical,
+Physical and Engineering Sciences \textbf{458} (2002), 1089--1115.
+\url{https://doi.org/10.1098/rspa.2001.0913}; arXiv:hep-th/0105179.
+\bibitem{Eickhoff}
+J. Eickhoff, \emph{Singular Atiyah configurations}, arXiv:2610.33090v2,
+20 November 2026 (v1: 21 October 2026).
+\url{https://arxiv.org/abs/2610.33090}.
+\bibitem{Malkoun}
+J. Malkoun, \emph{Finite graphs and configurations of points}, Journal of
+Geometry and Physics \textbf{231} (2027), 105993.
+\url{https://doi.org/10.1016/j.geomphys.2026.105993}; arXiv:2508.13472v3.
+\bibitem{MalkounMO}
+J. Malkoun, \emph{A conjectured generalization of Marcus's inequality},
+MathOverflow question 480580, 13 October 2024.
+\url{https://mathoverflow.net/questions/480580/}.
+\bibitem{TrureD}
+trureturing, \emph{Malkoun's Conjecture D fails for Young subgroups},
+online research dossier, last changed 26 October 2026.
+\url{https://the-omega-institute.github.io/trureturing-mdbook/Problems/malkoun-2025-young-subgroup-conjecture-d.html}.
+\bibitem{TrureBlueprint}
+trureturing, \emph{A counterexample to the Young-subgroup cross-sum
+inequality}, online proof blueprint, 2026.
+\url{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Quantum/Matrix/MalkounYoungSubgroupConjectureRefutation.html}.
+\end{thebibliography}
+\end{document}
